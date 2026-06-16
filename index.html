@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biểu Mẫu Đăng Ký Thành Viên</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      padding: 40px;
+      margin: 0;
+    }
+    .register-form {
+      max-width: 450px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+    .register-form h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #1c1e21;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #606770;
+    }
+    /* Định dạng cho các ô nhập liệu dạng chữ, email, pass và select */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccd0d5;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    input:focus, select:focus {
+      border-color: #1877f2;
+      outline: none;
+    }
+    /* Định dạng riêng cho vùng chọn Giới tính (Radio) */
+    .radio-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+    }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .radio-item label {
+      display: inline;
+      font-weight: normal;
+      margin: 0;
+      cursor: pointer;
+    }
+    input[type="radio"] {
+      cursor: pointer;
+    }
+    /* Định dạng nút Đăng ký */
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #00a400;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover {
+      background-color: #008f00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-form">
+    <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+    
+    <form action="#" method="post">
+
+      <div class="form-group">
+        <label for="username">Họ và tên:</label>
+        <input type="text" id="username" name="username" placeholder="Nhập họ và tên đầy đủ" required>
+      </div>
+
+      <div class="form-group">
+        <label for="useremail">Địa chỉ Email:</label>
+        <input type="email" id="useremail" name="useremail" placeholder="vi-du@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mật khẩu:</label>
+        <input type="password" id="password" name="password" placeholder="Tối thiểu 6 ký tự" minlength="6" required>
+      </div>
+
+      <div class="form-group">
+        <label>Giới tính:</label>
+        <div class="radio-group">
+          <div class="radio-item">
+            <input type="radio" id="genderNam" name="gioiTinh" value="Nam" checked>
+            <label for="genderNam">Nam</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="genderNu" name="gioiTinh" value="Nữ">
+            <label for="genderNu">Nữ</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="major">Ngành học đăng ký:</label>
+        <select id="major" name="nganhHoc">
+          <option value="">-- Chọn ngành học --</option>
+          <option value="cntt">Công nghệ thông tin</option>
+          <option value="tkdh">Thiết kế đồ họa</option>
+          <option value="mkt">Marketing kỹ thuật số</option>
+          <option value="tmdt">Thương mại điện tử</option>
+        </select>
+      </div>
+
+      <button type="submit">Đăng Ký Ngay</button>
+
+    </form>
+  </div>
+
+  <script>
+    // Kiểm tra nhanh dữ liệu bằng JavaScript khi nhấn gửi
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const nganh = document.getElementById('major').value;
+      if(nganh === "") {
+        e.preventDefault(); // Chặn gửi form nếu chưa chọn ngành học
+        alert("Vui lòng chọn một ngành học cụ thể trước khi đăng ký!");
+      }
+    });
+  </script>
+
+</body>
+</html>
